@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-x76ArSafxYjxBYNAzT1D55Ko/mKfpIDErqOVM74a4V4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com https://dns.google; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ntl9aNIzDh6sx686g3U06MPjx1eUk0h9HQT2JciHqOI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com https://dns.google; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Studenti: aiuta gli anziani a Roma, fino a 12,50€/ora · needo</title>
@@ -598,6 +598,7 @@ html{scroll-behavior:smooth}
           </div>
           <label class="check"><input type="checkbox" name="privacy" value="si-v1" required><span>Ho letto l'<button type="button" class="linkbtn" data-privacy>informativa privacy</button>, confermo di avere almeno 18 anni e acconsento al trattamento dei miei dati per valutare la candidatura.</span></label>
           <input type="hidden" name="sostituisce" value="">
+          <input type="hidden" name="canale" value="sito">
           <div class="hp" aria-hidden="true"><label>Lascia vuoto<input name="hp" tabindex="-1" autocomplete="off"></label></div>
           <button class="btn btn-primary" type="submit">Candidati <span class="arr" aria-hidden="true">→</span></button>
           <p class="fail" role="alert" hidden></p>
@@ -1141,6 +1142,9 @@ document.querySelectorAll('form[data-kind]').forEach(function(f){
     if(open) m.querySelectorAll('.rv').forEach(function(e){e.classList.add('in');});
   });
 })();
+
+/* canale del QR o del link (es. /studenti?da=gruppi-corso), salvato con la candidatura */
+(function(){ try{ var q=new URLSearchParams(location.search).get('da'); if(q && /^[a-z0-9-]{1,40}$/.test(q)){ document.querySelectorAll('input[name=canale]').forEach(function(i){ i.value=q; }); } }catch(e){} })();
 </script>
 </body>
 </html>

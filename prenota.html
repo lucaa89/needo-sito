@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-M5XuZVCQNRFXH3Lki9+bCUr3WY7KzKSFd2DXAnsvQHw=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mikOVHgKKYPmLruvj8mx6B8g+UOQEG9kgXzfOIofSbI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La prima ora è gratis · needo</title>
@@ -64,6 +64,8 @@ main{padding-block:clamp(28px,5vw,64px)}
 .price b{font-family:var(--head);font-size:20px;letter-spacing:-.02em}
 .price p{color:var(--muted);font-size:15px;margin-top:4px}
 @media (max-width:860px){.points,.price{display:none}}
+.mprice{display:none;margin-top:12px;font-weight:700;font-size:16px;color:var(--ink)}
+@media (max-width:860px){.mprice{display:block}}
 .card{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:clamp(22px,3vw,36px);border:1px solid color-mix(in srgb,var(--ink) 6%,transparent)}
 .card h2{font-size:clamp(26px,2.6vw,34px)}
 .card .intro{color:var(--muted);margin:10px 0 22px}
@@ -119,6 +121,7 @@ dialog.priv::backdrop{background:rgba(10,8,6,.55)}
     <section class="pitch">
       <h1>La prima ora<span>è gratis.</span></h1>
       <p class="lead">Studenti universitari selezionati aiutano le persone anziane di Roma nelle cose di ogni giorno: la spesa, le commissioni, il telefono, un po' di compagnia.</p>
+      <p class="mprice">Da 12,99 € l'ora · −15% su tutte le visite del primo mese</p>
       <ul class="points">
         <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="var(--soft)"/><path d="M8.5 14.5l3.5 3.5 7.5-8" fill="none" stroke="var(--brand-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Studenti che conosciamo di persona</b><span>Colloquio, documenti ed email universitaria controllati, formazione prima della prima visita.</span></div></li>
         <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="var(--soft)"/><path d="M8.5 14.5l3.5 3.5 7.5-8" fill="none" stroke="var(--brand-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Un resoconto dopo ogni visita</b><span>Anche se vivi lontano, sai sempre com'è andata.</span></div></li>
@@ -151,6 +154,7 @@ dialog.priv::backdrop{background:rgba(10,8,6,.55)}
         <button class="btn" type="submit">Richiamatemi <span aria-hidden="true">→</span></button>
         <p class="small">Il tuo numero lo usiamo solo per richiamarti.</p>
         <p class="fail" role="alert" hidden></p>
+        <noscript><p class="fail">Per inviare il modulo serve JavaScript. In alternativa scrivici a team@getneedo.com.</p></noscript>
       </form>
       <div class="done" role="status" tabindex="-1" hidden>
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
@@ -250,6 +254,15 @@ function mostra(el,msg){
 }
 function controlla(el){ var r=regole[el.id]; if(!r) return ''; var m=r(); mostra(el,m); return m; }
 var tentato=false;
+/* rende il numero leggibile: 3331234567 -> 333 123 4567 */
+function formatta(){
+  if(regole['p-tel']()) return;
+  var t=cifreTel(tel.value), pre='';
+  if(/^\+39/.test(t)){ pre='+39 '; t=t.slice(3); } else if(/^\+/.test(t)) return;
+  if(/^3\d{9}$/.test(t)) tel.value=pre+t.slice(0,3)+' '+t.slice(3,6)+' '+t.slice(6);
+  else if(/^06\d{6,8}$/.test(t)) tel.value=pre+'06 '+t.slice(2,6)+' '+t.slice(6);
+}
+tel.addEventListener('blur',formatta);
 [nome,tel,altro].forEach(function(el){
   el.addEventListener('blur',function(){ if(tentato || pulito(el.value)) controlla(el); });
   el.addEventListener('input',function(){ if(el.getAttribute('aria-invalid')) controlla(el); });
@@ -294,7 +307,7 @@ f.addEventListener('submit',function(e){
   p.set('per',f.querySelector('#p-per').value); p.set('bisogno',f.querySelector('#p-cosa').value); p.set('quando',f.querySelector('#p-quando').value);
   p.set('privacy',privacy.value); p.set('canale',da); p.set('hp',f.querySelector('input[name=hp]').value);
   p.set('action','richiamo'); p.set('rif',rif); p.set('pagina','prenota');
-  btn.disabled=true; btn.setAttribute('aria-busy','true');
+  var testo=btn.innerHTML; btn.disabled=true; btn.setAttribute('aria-busy','true'); btn.textContent='Invio in corso…';
   sendReliably(p).then(function(res){
     if(res.ok){ f.hidden=true; done.hidden=false; try{ done.focus(); }catch(e){} return; }
     throw new Error(res.error||'server');
@@ -302,7 +315,7 @@ f.addEventListener('submit',function(e){
     var m=String(err&&err.message);
     if(m==='telefono'){ mostra(tel,'Controlla il numero di telefono.'); tel.focus(); }
     else { fail.textContent='Non siamo riusciti a inviare la richiesta. Riprova tra poco oppure scrivici a team@getneedo.com.'; fail.hidden=false; }
-  }).then(function(){ btn.disabled=false; btn.removeAttribute('aria-busy'); });
+  }).then(function(){ btn.disabled=false; btn.removeAttribute('aria-busy'); btn.innerHTML=testo; });
 });
 })();
 </script>

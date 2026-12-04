@@ -291,6 +291,9 @@ section{padding:clamp(64px,10vw,128px) 0}
 .join{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;align-items:start}
 @media (max-width:900px){.join{grid-template-columns:minmax(0,1fr)!important}}
 .side{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)}
+@media (max-width:900px){.side{order:-1}}
+.callback.cta{background:var(--soft)}
+.callback.cta .btn{justify-self:start;align-self:start}
 .side .callback{margin-top:0;grid-template-columns:minmax(0,1fr)!important;gap:16px}
 .side .callback .row3{grid-template-columns:minmax(0,1fr)}
 .side .callback .btn{width:100%}
@@ -528,14 +531,14 @@ html{scroll-behavior:smooth}
       <a class="biz-link rv d3" href="/aziende">Sei un'azienda? Offri needo ai tuoi dipendenti&nbsp;<span aria-hidden="true">→</span></a>
       <ul class="trust rv d3" aria-label="Perché fidarti">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Studenti giovani e di fiducia</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Check-in a ogni visita</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Ti avvisiamo a ogni visita</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Prima ora gratis</li>
       </ul>
     </div>
 
     <div class="stage rv d2" aria-hidden="true">
       <div class="stack">
-        <div class="card ping"><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>Marco è arrivato</b><small>Check-in alle 10:02 · Via Tuscolana</small></div><span class="now">ora</span></div>
+        <div class="card ping"><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>Marco è arrivato</b><small>Ci ha avvisati alle 10:02</small></div><span class="now">ora</span></div>
         <div class="card story">
           <div class="who"><div class="avatar">G</div><div><b>Esempio di racconto</b><small>da Giulia · 2 ore</small></div></div>
           <p class="quote">“Siamo andate al mercato e ha scelto lei tutto, come sempre. Poi le ho mostrato le videochiamate: ha chiamato subito sua nipote.”</p>
@@ -650,7 +653,7 @@ html{scroll-behavior:smooth}
     <div class="wrap join">
       <div class="card form rv" id="famiglie">
         <h3>Lista d'attesa</h3>
-        <p class="intro">Per te o per i tuoi cari: <b>ti contattiamo appena sarà attivo</b> il servizio.</p>
+        <p class="intro">Non sei ancora pronto o abiti in un'altra zona? Lasciaci la tua email: <b>ti scriviamo appena arriviamo vicino a te</b>.</p>
         <form data-kind="famiglia" novalidate>
           <div class="row2">
             <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" maxlength="80" autocomplete="given-name" required></div>
@@ -711,24 +714,12 @@ html{scroll-behavior:smooth}
       </div>
 
       <div class="side">
-        <div class="card callback rv" id="richiamo">
+        <div class="card callback cta rv" id="richiamo">
         <div class="cb-text">
-          <h3>Preferisci parlare con noi?</h3>
-          <p>Lasciaci il tuo numero: <b>ti richiamiamo noi</b>.</p>
+          <h3>Prova la prima ora gratis</h3>
+          <p>Lasciaci il tuo numero: <b>ti richiamiamo entro un giorno</b> e ti spieghiamo come funziona. Nessun impegno.</p>
         </div>
-        <form class="cb-form" novalidate>
-          <div class="row3">
-            <div class="field"><label for="c-nome">Nome</label><input id="c-nome" name="nome" maxlength="80" autocomplete="given-name" required></div>
-            <div class="field"><label for="c-tel">Telefono</label><input id="c-tel" name="telefono" maxlength="25" type="tel" inputmode="tel" autocomplete="tel" placeholder="Es. 333 123 4567" required></div>
-            <div class="field"><label for="c-quando">Quando chiamarti</label>
-              <select id="c-quando" name="quando"><option>In qualsiasi momento</option><option>In mattinata</option><option>Nel pomeriggio</option><option>In serata</option></select></div>
-          </div>
-          <label class="check"><input type="checkbox" name="privacy" value="si-v1" required><span>Ho letto l'<button type="button" class="linkbtn" data-privacy>informativa privacy</button> e acconsento a essere richiamato.</span></label>
-          <div class="hp" aria-hidden="true"><label>Lascia vuoto<input name="hp" tabindex="-1" autocomplete="off"></label></div>
-          <button class="btn btn-primary" type="submit">Richiamatemi <span class="arr" aria-hidden="true">→</span></button>
-          <p class="fail" role="alert" hidden></p>
-        </form>
-        <div class="cb-done" role="status" hidden><b>Grazie, ti richiamiamo presto.</b> Di solito entro un giorno lavorativo, nella fascia che hai scelto.</div>
+        <a class="btn btn-primary" href="/prenota?da=sito">Richiamatemi <span class="arr" aria-hidden="true">→</span></a>
       </div>
         <div class="card side-stud rv d2"><h3>Sei uno studente?</h3><p>Cerchiamo universitari che vogliono fare la differenza: <b>fino a 12,50€/ora, senza turni fissi</b>.</p><a class="btn btn-ghost" href="/studenti">Scopri di più <span class="arr" aria-hidden="true">→</span></a></div>
       </div>
